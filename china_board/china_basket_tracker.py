@@ -44,6 +44,9 @@ ETF_CODES = {
     "TIGER 화장품": "228790",
     "TIGER 여행레저": "228800",
     "KODEX 인버스": "114800",
+    "KODEX 200선물인버스2X": "252670",
+    "KODEX 코스닥150선물인버스": "251340",
+    "KODEX 게임산업": "300950",
 }
 ETF_DAYS = 120            # 차트에 보낼 거래일 수
 VAL_YEARS = 3              # 밸류에이션 밴드 기간(년)
@@ -53,16 +56,26 @@ EVENT_WINDOWS = [("D-5~D-1", -5, -1), ("D0", 0, 0), ("D0~D+4", 0, 4), ("D0~D+19"
 
 # ---------- 데이터 ----------
 def fetch_closes(start, end):
-    from pykrx import stock
+    """바스켓 종목 종가: 네이버 일봉 우선, 실패 시 pykrx."""
     closes = {}
     for sec, members in SECTORS.items():
         for code, name in members.items():
-            df = stock.get_market_ohlcv(start, end, code)
-            if len(df):
-                closes[(sec, name)] = df["종가"].astype(float)
+            sr = None
+            try:
+                sr = naver_ohlcv(code, start, end)["종가"]
+            except Exception as ex:
+                _dbg("ohlcv_err", ex)
+            if sr is None or not len(sr):
+                try:
+                    from pykrx import stock
+                    sr = stock.get_market_ohlcv(start, end, code)["종가"].astype(float)
+                except Exception:
+                    sr = None
+            if sr is not None and len(sr):
+                closes[(sec, name)] = sr
     px = pd.DataFrame(closes)
     px.columns = pd.MultiIndex.from_tuples(px.columns, names=["섹터", "종목"])
-    bench = stock.get_index_ohlcv(start, end, BENCH)["종가"].astype(float)
+    bench = naver_index("KOSPI", start, end)
     idx = px.index.intersection(bench.index)
     return px.loc[idx].sort_index(), bench.loc[idx].sort_index()
 
@@ -73,31 +86,49 @@ def _members():
             yield sec, code, name
 
 
-def fetch_flows(start, end):
-    """종목별 일간 투자자별 순매수 대금(원)."""
-    from pykrx import stock
+def fetch_flows(start, end, px=None):
+    """종목별 일간 투자자별 순매수 대금(원). 네이버 trend(수량)×종가, 실패 시 pykrx."""
     out = {}
     for sec, code, name in _members():
+        df = None
         try:
-            df = stock.get_market_trading_value_by_date(start, end, code)
-        except Exception as e:
-            print("수급 실패", name, e); continue
-        if len(df):
-            out[(sec, name)] = df[[c for c in ["외국인합계", "기관합계", "개인"] if c in df.columns]]
+            close = px[(sec, name)] if px is not None and (sec, name) in px.columns else None
+            df = naver_trend(code, close)
+        except Exception as ex:
+            _dbg("trend_err", ex)
+        if df is None or not len(df):
+            try:
+                from pykrx import stock
+                df = stock.get_market_trading_value_by_date(start, end, code)
+                df = df[[c for c in ["외국인합계", "기관합계", "개인"] if c in df.columns]]
+            except Exception:
+                df = None
+        if df is not None and len(df):
+            out[(sec, name)] = df
     return out
 
 
 def fetch_fundamentals(start, end):
-    """종목별 일간 PER·PBR (pykrx는 후행 지표)."""
-    from pykrx import stock
+    """현재 PER·PBR(네이버) × 최근 3년 주가 경로 → 근사 밴드(EPS·BPS가 일정하다고 가정). 실패 시 pykrx."""
     out = {}
     for sec, code, name in _members():
         try:
+            cur = naver_per_pbr(code)
+            px3 = naver_ohlcv(code, start, end)["종가"].dropna()
+            if len(px3) and cur.get("PBR"):
+                scale = px3 / px3.iloc[-1]
+                out[(sec, name)] = pd.DataFrame({"PBR": cur["PBR"] * scale,
+                                                 "PER": (cur.get("PER") or 0) * scale})
+                continue
+        except Exception as ex:
+            _dbg("fund_err", ex)
+        try:
+            from pykrx import stock
             df = stock.get_market_fundamental(start, end, code)
-        except Exception as e:
-            print("밸류 실패", name, e); continue
-        if len(df):
-            out[(sec, name)] = df[["PER", "PBR"]].astype(float)
+            if len(df):
+                out[(sec, name)] = df[["PER", "PBR"]].astype(float)
+        except Exception:
+            pass
     return out
 
 
@@ -120,18 +151,28 @@ def _norm(t):
 
 
 def resolve_etf_codes(names, date):
-    """보드의 ETF 이름 → KRX 종목코드. ETF_CODES 우선, 없으면 공식 이름과 공백 무시 비교."""
-    from pykrx import stock
+    """보드의 ETF 이름 → 종목코드. ETF_CODES → 네이버 자동완성 → pykrx 순서."""
     out = dict(ETF_CODES)
-    pool = {t: _norm(stock.get_etf_ticker_name(t)) for t in stock.get_etf_ticker_list(date)}
     for n in names:
         if n in out:
             continue
-        key = _norm(n)
-        hits = [t for t, nm in pool.items() if nm == key] or [t for t, nm in pool.items() if key in nm or nm in key]
-        if hits:
-            out[n] = sorted(hits, key=lambda t: abs(len(pool[t]) - len(key)))[0]
-        else:
+        c = naver_find_code(n)
+        if c:
+            out[n] = c
+    missing = [n for n in names if n not in out]
+    if missing:
+        try:
+            from pykrx import stock
+            pool = {t: _norm(stock.get_etf_ticker_name(t)) for t in stock.get_etf_ticker_list(date)}
+            for n in missing:
+                key = _norm(n)
+                hits = [t for t, nm in pool.items() if nm == key] or [t for t, nm in pool.items() if key in nm or nm in key]
+                if hits:
+                    out[n] = hits[0]
+        except Exception as ex:
+            _dbg("pykrx_codes_err", ex)
+    for n in names:
+        if n not in out:
             print("ETF 코드 못 찾음:", n, "→ ETF_CODES에 직접 넣으세요")
     return out
 
@@ -162,6 +203,17 @@ def fetch_etf_holdings(codes, date):
     rows = []
     for n, code in codes.items():
         try:
+            nv = naver_holdings(code)
+        except Exception as ex:
+            nv = []
+            _dbg("holdings_fail", ex)
+        if nv:
+            nv = sorted(nv, key=lambda r: -r[2])
+            for i, (nm, cd, wt) in enumerate(nv, 1):
+                rows.append({"ETF": n, "순번": i, "종목코드": cd, "종목명": nm, "비중(%)": round(wt, 2),
+                             "금액(원)": None, "기준일": pd.Timestamp(date).strftime("%Y-%m-%d")})
+            continue
+        try:
             df = stock.get_etf_portfolio_deposit_file(code, date)
         except Exception as e:
             print("구성종목 실패", n, e); continue
@@ -190,7 +242,7 @@ _H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 
 def _num(v):
     try:
-        return float(str(v).replace(",", ""))
+        return float(str(v).replace(",", "").replace("%", "").replace("배", "").strip())
     except Exception:
         return np.nan
 
@@ -210,6 +262,161 @@ def naver_ohlcv(code, start, end):
                                    "저가": _num(x.get("lowPrice")), "종가": _num(x.get("closePrice")),
                                    "거래량": _num(x.get("accumulatedTradingVolume"))}
     return pd.DataFrame.from_dict(rows, orient="index").sort_index()
+
+
+DEBUG = {}
+
+
+def _dbg(key, text):
+    if key not in DEBUG:
+        DEBUG[key] = str(text)[:600]
+
+
+def _get(url, as_json=True):
+    import requests, time
+    last = None
+    for i in range(3):
+        try:
+            r = requests.get(url, headers=_H, timeout=20)
+            if r.status_code == 200:
+                return r.json() if as_json else r.text
+            last = f"HTTP {r.status_code}"
+        except Exception as ex:
+            last = ex
+        time.sleep(1 + i)
+    raise RuntimeError(f"{url} → {last}")
+
+
+def naver_index(symbol, start, end):
+    """코스피 지수 일봉 종가. 실패하면 KODEX 200(069500)으로 대체."""
+    try:
+        d = _get(f"https://api.stock.naver.com/chart/domestic/index/{symbol}/day?startDateTime={start}&endDateTime={end}")
+        _dbg("index", d)
+        items = d if isinstance(d, list) else (d.get("priceInfos") or d.get("items") or [])
+        rows = {}
+        for x in items:
+            day = str(x.get("localDate") or x.get("localTradedAt") or "")[:10].replace("-", "")
+            if len(day) == 8:
+                rows[pd.Timestamp(day)] = _num(x.get("closePrice"))
+        sr = pd.Series(rows).sort_index().dropna()
+        if len(sr) > 20:
+            return sr
+    except Exception as ex:
+        _dbg("index_err", ex)
+    return naver_ohlcv("069500", start, end)["종가"]
+
+
+def _walk(o):
+    if isinstance(o, dict):
+        yield o
+        for v in o.values():
+            yield from _walk(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _walk(v)
+
+
+def naver_find_code(name):
+    """네이버 자동완성으로 이름 → 6자리 코드. 응답 구조를 모르므로 code/name 쌍을 일반적으로 찾음."""
+    import urllib.parse
+    q = urllib.parse.quote(name)
+    key = _norm(name)
+    for url in [f"https://ac.stock.naver.com/ac?q={q}&target=stock",
+                f"https://m.stock.naver.com/front-api/search/autoComplete?query={q}&target=stock"]:
+        try:
+            d = _get(url)
+            _dbg("autocomplete", d)
+            best = None
+            for x in _walk(d):
+                code = str(x.get("code") or x.get("itemCode") or x.get("reutersCode") or "")
+                nm = str(x.get("name") or x.get("itemName") or x.get("stockName") or "")
+                if len(code) == 6 and nm:
+                    score = 2 if _norm(nm) == key else (1 if key in _norm(nm) or _norm(nm) in key else 0)
+                    if score and (best is None or score > best[0]):
+                        best = (score, code)
+            if best:
+                return best[1]
+        except Exception as ex:
+            _dbg("autocomplete_err", ex)
+    return None
+
+
+def naver_trend(code, close):
+    """투자자별 순매수 수량 × 종가 → 원. m.stock.naver.com trend."""
+    d = _get(f"https://m.stock.naver.com/api/stock/{code}/trend?pageSize=60")
+    _dbg("trend", d)
+    items = d if isinstance(d, list) else (d.get("items") or d.get("result") or [])
+    rows = {}
+    for x in items:
+        day = str(x.get("bizdate") or x.get("localTradedAt") or x.get("date") or "")[:10].replace("-", "")
+        if len(day) != 8:
+            continue
+        px_ = _num(x.get("closePrice")) if x.get("closePrice") is not None else np.nan
+        get = lambda k: next((_num(v) for kk, v in x.items() if k in kk.lower() and "purebuy" in kk.lower()), np.nan)
+        rows[pd.Timestamp(day)] = {"외국인합계": get("foreign"), "기관합계": get("organ"), "개인": get("individual"), "_px": px_}
+    df = pd.DataFrame.from_dict(rows, orient="index").sort_index()
+    if not len(df):
+        return df
+    pxs = df["_px"].fillna(close.reindex(df.index).ffill() if close is not None else np.nan)
+    for c in ["외국인합계", "기관합계", "개인"]:
+        df[c] = df[c] * pxs
+    return df[["외국인합계", "기관합계", "개인"]]
+
+
+def naver_per_pbr(code):
+    d = _get(f"https://m.stock.naver.com/api/stock/{code}/integration")
+    _dbg("integration", d)
+    out = {}
+    for x in _walk(d):
+        k = str(x.get("code") or x.get("key") or "").lower()
+        if k in ("per", "pbr"):
+            out[k.upper()] = _num(str(x.get("value", "")).replace("배", "").replace("N/A", ""))
+    return out
+
+
+def naver_holdings(code):
+    """ETF 구성종목: 여러 경로를 차례로 시도하고 (종목명, 코드, 비중) 리스트를 돌려줌."""
+    for url in [f"https://m.stock.naver.com/api/stock/{code}/etfAnalysis",
+                f"https://m.stock.naver.com/api/etf/{code}/component",
+                f"https://m.stock.naver.com/api/stock/{code}/integration"]:
+        try:
+            d = _get(url)
+            _dbg("holdings_json:" + url.split("/")[-1], d)
+            best = []
+            for x in _walk(d):
+                if not isinstance(x, dict):
+                    continue
+                for lst in x.values():
+                    if isinstance(lst, list) and len(lst) >= 3 and all(isinstance(i, dict) for i in lst):
+                        rows = []
+                        for i in lst:
+                            nm = i.get("itemName") or i.get("stockName") or i.get("name") or i.get("componentName")
+                            wt = next((_num(v) for kk, v in i.items() if any(w in kk.lower() for w in ("ratio", "weight", "rate", "percent"))), np.nan)
+                            cd = i.get("itemCode") or i.get("code") or i.get("stockCode") or ""
+                            if nm and not np.isnan(wt):
+                                rows.append((str(nm), str(cd), wt))
+                        if len(rows) > len(best):
+                            best = rows
+            if best:
+                return best
+        except Exception as ex:
+            _dbg("holdings_err:" + url.split("/")[-1], ex)
+    for url in [f"https://finance.naver.com/item/main.naver?code={code}",
+                f"https://navercomp.wisereport.co.kr/v2/ETF/index.aspx?cmp_cd={code}"]:
+        try:
+            import io
+            html = _get(url, as_json=False)
+            for t in pd.read_html(io.StringIO(html)):
+                cols = [str(c) for c in t.columns]
+                ncol = next((c for c in cols if "종목" in c or "구성" in c), None)
+                wcol = next((c for c in cols if "비중" in c), None)
+                if ncol and wcol and len(t) >= 3:
+                    _dbg("holdings_html", cols)
+                    return [(str(r[ncol]), "", _num(str(r[wcol]).replace("%", ""))) for _, r in t.iterrows()
+                            if str(r[ncol]) not in ("nan", "") and not np.isnan(_num(str(r[wcol]).replace("%", "")))]
+        except Exception as ex:
+            _dbg("holdings_html_err", ex)
+    return []
 
 
 # ---------- 계산 ----------
@@ -425,7 +632,8 @@ if __name__ == "__main__":
     got = step("closes", lambda: fetch_closes(s, e))
     if got is None or not len(got[0]):
         status["errors"].setdefault("closes", "시세를 받지 못했습니다(빈 결과)")
-    flows = step("flows", lambda: fetch_flows((end - dt.timedelta(days=60)).strftime("%Y%m%d"), e))
+    flows = step("flows", lambda: fetch_flows((end - dt.timedelta(days=60)).strftime("%Y%m%d"), e,
+                                              got[0] if got is not None else None))
     fund = step("fundamentals", lambda: fetch_fundamentals((end - dt.timedelta(days=365 * VAL_YEARS)).strftime("%Y%m%d"), e))
     short = step("short", lambda: fetch_short((end - dt.timedelta(days=60)).strftime("%Y%m%d"), e))
     codes = step("etf_codes", lambda: resolve_etf_codes(ETF_NAMES, e)) or dict(ETF_CODES)
@@ -446,6 +654,8 @@ if __name__ == "__main__":
             continue
         df.to_csv(os.path.join(OUT, f"{name}.csv"), index=False, encoding="utf-8")
         status["files"][name] = int(len(df))
+    status["etf_codes"] = codes
+    status["debug"] = DEBUG
     with open(os.path.join(OUT, "status.json"), "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=1)
     print(json.dumps(status, ensure_ascii=False, indent=1))
