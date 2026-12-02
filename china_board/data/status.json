@@ -1,0 +1,10 @@
+{
+ "run_at": "2026-12-02T16:29:43.811024Z",
+ "files": {
+  "etf_ohlcv": 720
+ },
+ "errors": {
+  "closes": "KeyError: '지수명'",
+  "etf_codes": "KeyError: '시장'"
+ }
+}
