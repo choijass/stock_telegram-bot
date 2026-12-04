@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-04T06:48:19.111603Z",
+ "run_at": "2026-12-04T16:25:06.431266Z",
  "files": {
   "rot_rrg": 50,
   "rot_corr": 120,
@@ -33,7 +33,7 @@
  },
  "debug": {
   "index": "[{'localDate': '20250722', 'closePrice': 3169.94, 'openPrice': 3210.12, 'highPrice': 3220.27, 'lowPrice': 3155.25, 'accumulatedTradingVolume': 378486, 'foreignRetentionRate': 0.0}, {'localDate': '20250723', 'closePrice': 3183.77, 'openPrice': 3189.65, 'highPrice': 3199.86, 'lowPrice': 3141.93, 'accumulatedTradingVolume': 664826, 'foreignRetentionRate': 0.0}, {'localDate': '20250724', 'closePrice': 3190.45, 'openPrice': 3209.43, 'highPrice': 3237.97, 'lowPrice': 3183.05, 'accumulatedTradingVolume': 425500, 'foreignRetentionRate': 0.0}, {'localDate': '20250725', 'closePrice': 3196.05, 'openPrice",
-  "trend": "[{'itemCode': '352820', 'bizdate': '20261203', 'foreignerPureBuyQuant': '+38,235', 'foreignerHoldRatio': '18.49%', 'organPureBuyQuant': '-70,560', 'individualPureBuyQuant': '+33,189', 'closePrice': '181,500', 'compareToPreviousClosePrice': '-3,600', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}, 'accumulatedTradingVolume': '259,224'}, {'itemCode': '352820', 'bizdate': '20261202', 'foreignerPureBuyQuant': '+24,064', 'foreignerHoldRatio': '18.48%', 'organPureBuyQuant': '-31,005', 'individualPureBuyQuant': '+8,385', 'closePrice': '184,900', 'compareToPreviousClosePrice'",
+  "trend": "[{'itemCode': '352820', 'bizdate': '20261204', 'foreignerPureBuyQuant': '+22,291', 'foreignerHoldRatio': '18.54%', 'organPureBuyQuant': '-13,488', 'individualPureBuyQuant': '-8,021', 'closePrice': '176,700', 'compareToPreviousClosePrice': '-5,300', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}, 'accumulatedTradingVolume': '181,489'}, {'itemCode': '352820', 'bizdate': '20261203', 'foreignerPureBuyQuant': '+38,235', 'foreignerHoldRatio': '18.49%', 'organPureBuyQuant': '-70,560', 'individualPureBuyQuant': '+33,189', 'closePrice': '181,500', 'compareToPreviousClosePrice'",
   "integration": "{'stockEndType': 'stock', 'itemCode': '352820', 'reutersCode': '352820', 'stockName': '하이브', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '182,000'}, {'code': 'openPrice', 'key': '시가', 'value': '181,900', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'highPrice', 'key': '고가', 'value': '183,800', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '175,500', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', 'key':",
   "autocomplete": "{'query': 'SOL 화장품TOP3플러스', 'items': [{'code': '0008T0', 'name': 'SOL 화장품TOP3플러스', 'typeCode': 'KOSPI', 'typeName': '코스피', 'url': '/domestic/stock/0008T0/total', 'reutersCode': '0008T0', 'nationCode': 'KOR', 'nationName': '대한민국', 'category': 'stock', 'hasDiscussion': True}]}",
   "pykrx_codes_err": "'시장'",
