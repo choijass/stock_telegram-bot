@@ -1,6 +1,6 @@
 # 중국 개방 바스켓 트래커 — 엔터·미디어·화장품·게임(+여행·면세) 4섹터 로테이션
 # Colab: !pip install pykrx  |  GitHub Actions: .github/workflows/china-board-data.yml (OUT_DIR=data)
-# 출력(CSV, utf-8): rot_rrg, rot_corr, rot_breadth, rot_events, rot_flows, rot_stocks, rot_valuation, rot_short, etf_ohlcv, etf_holdings (.csv)
+# 출력(CSV, utf-8): rot_rrg, rot_corr, rot_breadth, rot_events, rot_flows, rot_stocks, rot_valuation, rot_short, etf_ohlcv, etf_holdings, etf_ranks (.csv)
 #  → 한한령·판호 테마 모니터 보드의 Sources에서 같은 이름의 샘플 파일을 교체하면 됩니다.
 import datetime as dt
 import json
@@ -233,6 +233,77 @@ def fetch_etf_holdings(codes, date):
                          "금액(원)": int(r["금액"]) if "금액" in r and pd.notna(r["금액"]) else None,
                          "기준일": pd.Timestamp(date).strftime("%Y-%m-%d")})
     return pd.DataFrame(rows)
+
+
+
+# ---------- ETF 수익률 순위 (보드 'ETF 순위 레이스') ----------
+RANK_TOP = 20              # 순위 표에 올릴 개수
+RANK_DAYS = 20             # 수익률 기간(거래일) — 신규 진입은 RANK_DAYS 전 Top20과 비교
+RANK_MIN_CAP = 50          # 시가총액 하한(억원), 너무 작은 ETF 제외
+THEME_RULES = [            # (테마, 이름에 들어가는 말) — 위에서부터 먼저 맞는 것
+    ("인버스", ["인버스"]),
+    ("게임", ["게임"]),
+    ("바이오·헬스케어", ["바이오", "헬스", "의료", "제약"]),
+    ("한한령 소비·콘텐츠", ["화장품", "뷰티", "미디어", "엔터", "K-POP", "KPOP", "웹툰", "드라마", "콘텐츠",
+                       "컬처", "여행", "레저", "면세", "중국소비", "인터넷", "카지노", "호텔"]),
+]
+
+
+def etf_theme(name):
+    key = str(name).upper()
+    for theme, words in THEME_RULES:
+        if any(w.upper() in key for w in words):
+            return theme
+    return "방어·기타"
+
+
+def fetch_etf_universe():
+    """네이버 ETF 전체 목록 → DataFrame(코드, ETF, 시총억)."""
+    d = _get("https://finance.naver.com/api/sise/etfItemList.nhn?etfType=0&targetColumn=market_sum&sortOrder=desc")
+    items = (d.get("result") or {}).get("etfItemList") or []
+    _dbg("etf_universe", {"n": len(items), "first": items[:1]})
+    df = pd.DataFrame([{"코드": str(x.get("itemcode")), "ETF": str(x.get("itemname")).strip(),
+                        "시총억": _num(x.get("marketSum"))} for x in items])
+    if not len(df):
+        raise RuntimeError("ETF 목록이 비어 있습니다")
+    return df
+
+
+def etf_rank_table(start, end):
+    """전체 ETF의 RANK_DAYS 수익률 Top RANK_TOP, RANK_DAYS 전 Top 대비 신규 진입 표시."""
+    from concurrent.futures import ThreadPoolExecutor
+    uni = fetch_etf_universe()
+    uni = uni[uni["시총억"] >= RANK_MIN_CAP]
+
+    def one(row):
+        try:
+            c = naver_ohlcv(row.코드, start, end)["종가"].dropna()
+        except Exception:
+            return None
+        return (row.코드, row.ETF, c) if len(c) > RANK_DAYS * 2 else None
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        got = [g for g in ex.map(one, uni.itertuples(index=False)) if g]
+    if not got:
+        raise RuntimeError("ETF 시세를 하나도 받지 못했습니다")
+    last = max(c.index[-1] for _, _, c in got)
+    rows = []
+    for code, name, c in got:
+        if c.index[-1] != last:          # 거래정지·상장폐지 등 최신일이 다른 ETF 제외
+            continue
+        now = c.iloc[-1] / c.iloc[-1 - RANK_DAYS] - 1
+        prev = c.iloc[-1 - RANK_DAYS] / c.iloc[-1 - 2 * RANK_DAYS] - 1
+        rows.append({"코드": code, "ETF": name, "now": now, "prev": prev})
+    df = pd.DataFrame(rows)
+    df["직전순위"] = df["prev"].rank(ascending=False, method="first").astype(int)
+    df = df.sort_values("now", ascending=False).head(RANK_TOP).reset_index(drop=True)
+    df["순위"] = range(1, len(df) + 1)
+    df["테마"] = df["ETF"].map(etf_theme)
+    # 보드 표의 필드명('10/24이후신규진입')을 그대로 씁니다: 뜻은 'RANK_DAYS 거래일 전 Top20에 없었음'
+    df["10/24이후신규진입"] = np.where(df["직전순위"] > RANK_TOP, "Y", "N")
+    df["수익률(%)"] = (df["now"] * 100).round(2)
+    df["기준일"] = last.strftime("%Y-%m-%d")
+    return df[["순위", "ETF", "테마", "10/24이후신규진입", "수익률(%)", "직전순위", "코드", "기준일"]]
 
 
 # ---------- 네이버 대체 경로 (pykrx가 막힐 때) ----------
@@ -636,7 +707,13 @@ if __name__ == "__main__":
                                               got[0] if got is not None else None))
     fund = step("fundamentals", lambda: fetch_fundamentals((end - dt.timedelta(days=365 * VAL_YEARS)).strftime("%Y%m%d"), e))
     short = step("short", lambda: fetch_short((end - dt.timedelta(days=60)).strftime("%Y%m%d"), e))
-    codes = step("etf_codes", lambda: resolve_etf_codes(ETF_NAMES, e)) or dict(ETF_CODES)
+    ranks = step("etf_ranks", lambda: etf_rank_table((end - dt.timedelta(days=120)).strftime("%Y%m%d"), e))
+    if ranks is not None and len(ranks):
+        res_ranks = ranks
+        codes = dict(zip(ranks["ETF"], ranks["코드"]))   # 순위 표의 ETF가 곧 클릭 차트·구성종목 대상
+    else:
+        res_ranks = None
+        codes = step("etf_codes", lambda: resolve_etf_codes(ETF_NAMES, e)) or dict(ETF_CODES)
     etf = step("etf_ohlcv", lambda: fetch_etf_ohlcv((end - dt.timedelta(days=ETF_DAYS * 2 + 60)).strftime("%Y%m%d"), e, codes))
     if got is not None and len(got[0]) and len(got[0].columns):
         px, bench = got
@@ -646,6 +723,8 @@ if __name__ == "__main__":
         if etf:
             res["etf_ohlcv"] = step("etf_indicators", lambda: etf_indicators(etf))
         last_day = e
+    if res_ranks is not None:
+        res["etf_ranks"] = res_ranks
     h = step("etf_holdings", lambda: fetch_etf_holdings(codes, last_day))
     if h is not None and len(h):
         res["etf_holdings"] = h
