@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-14T11:53:08.779807Z",
+ "run_at": "2026-12-14T12:00:46.279612Z",
  "files": {
   "rot_rrg": 50,
   "rot_corr": 120,
@@ -8,35 +8,40 @@
   "rot_stocks": 19,
   "rot_flows": 15,
   "rot_valuation": 19,
-  "etf_ohlcv": 2040,
-  "etf_holdings": 147
+  "etf_ohlcv": 2290,
+  "etf_ranks": 20,
+  "etf_holdings": 196
  },
  "errors": {},
  "etf_codes": {
-  "HANARO Fn K-POP&미디어": "395290",
-  "KODEX 미디어&엔터테인먼트": "266360",
-  "KODEX 웹툰&드라마": "395150",
-  "TIGER 화장품": "228790",
-  "TIGER 여행레저": "228800",
-  "KODEX 인버스": "114800",
-  "KODEX 200선물인버스2X": "252670",
-  "KODEX 코스닥150선물인버스": "251340",
-  "KODEX 게임산업": "300950",
+  "SOL 우주항공밸류체인": "0207G0",
+  "TIGER 코리아휴머노이드로봇산업": "0148J0",
+  "UNICORN K바이오액티브": "0184V0",
+  "HANARO K휴머노이드테마TOP10": "0155N0",
+  "ACE K휴머노이드로봇산업TOP2+": "0177X0",
+  "PLUS 우주항공": "421320",
+  "마이티 신약포커스바이오액티브": "0229F0",
+  "RISE AI&로봇": "469070",
+  "ACE K바이오코스닥액티브": "0221Z0",
+  "MIDAS 바이오헬스케어액티브": "0214M0",
+  "TIGER 기술이전바이오액티브": "0168K0",
   "SOL 화장품TOP3플러스": "0008T0",
-  "KIWOOM 의료AI": "483020",
-  "KODEX 바이오": "244580",
-  "TIGER 중국소비테마": "150460",
-  "TIGER 경기방어": "139280",
-  "TIGER 인터넷TOP10": "365000",
-  "TIGER 바이오 TOP 10": "364970",
-  "TIGER 의료기기": "307510"
+  "TIGER 글로벌AI사이버보안": "418670",
+  "KoAct 광통신&위성네트워크액티브": "0219B0",
+  "KODEX 로봇액티브": "445290",
+  "HANARO Fn K-POP&미디어": "395290",
+  "KoAct 바이오헬스케어액티브": "462900",
+  "KODEX AI전력핵심설비": "487240",
+  "ACE KPOP포커스": "475050",
+  "HANARO 전력설비투자": "491820"
  },
  "debug": {
   "index": "[{'localDate': '20250801', 'closePrice': 3119.41, 'openPrice': 3210.32, 'highPrice': 3210.32, 'lowPrice': 3117.92, 'accumulatedTradingVolume': 507776, 'foreignRetentionRate': 0.0}, {'localDate': '20250804', 'closePrice': 3147.75, 'openPrice': 3114.27, 'highPrice': 3157.45, 'lowPrice': 3105.63, 'accumulatedTradingVolume': 293454, 'foreignRetentionRate': 0.0}, {'localDate': '20250805', 'closePrice': 3198.0, 'openPrice': 3187.15, 'highPrice': 3212.31, 'lowPrice': 3174.23, 'accumulatedTradingVolume': 273440, 'foreignRetentionRate': 0.0}, {'localDate': '20250806', 'closePrice': 3198.14, 'openPrice'",
   "trend": "[{'itemCode': '352820', 'bizdate': '20261214', 'foreignerPureBuyQuant': '-4,094', 'foreignerHoldRatio': '18.39%', 'organPureBuyQuant': '+132,739', 'individualPureBuyQuant': '-129,591', 'closePrice': '190,400', 'compareToPreviousClosePrice': '14,400', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}, 'accumulatedTradingVolume': '310,337'}, {'itemCode': '352820', 'bizdate': '20261211', 'foreignerPureBuyQuant': '-51,139', 'foreignerHoldRatio': '18.40%', 'organPureBuyQuant': '+68,875', 'individualPureBuyQuant': '-17,861', 'closePrice': '176,600', 'compareToPreviousClosePrice",
   "integration": "{'stockEndType': 'stock', 'itemCode': '352820', 'reutersCode': '352820', 'stockName': '하이브', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '176,000'}, {'code': 'openPrice', 'key': '시가', 'value': '177,700', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'highPrice', 'key': '고가', 'value': '192,300', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '176,600', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'accumulatedTradingVolume', 'key': '",
-  "autocomplete": "{'query': 'SOL 화장품TOP3플러스', 'items': [{'code': '0008T0', 'name': 'SOL 화장품TOP3플러스', 'typeCode': 'KOSPI', 'typeName': '코스피', 'url': '/domestic/stock/0008T0/total', 'reutersCode': '0008T0', 'nationCode': 'KOR', 'nationName': '대한민국', 'category': 'stock', 'hasDiscussion': True}]}",
-  "pykrx_codes_err": "'시장'",
-  "holdings_json:etfAnalysis": "{'itemCode': '395290', 'itemName': 'HANARO Fn K-POP&미디어', 'etfSummary': '이 ETF는 국내 주식을 주된 투자대상자산으로 하며, FnGuide K-POP&미디어 지수를 기초지수로 하여 1좌당 순자산가치 변동률을 기초지수와 유사하게 투자신탁재산을 운용함을 목적으로 합니다.<br>FnGuide가 산출, 발표하는 FnGuide K-POP&미디어 지수는 유가증권시장 및 코스닥에 상장된 종목 중 기초 필터링을 통과한 종목들을 유니버스로 하여 FICS 중분류 기준 미디어에 속하는 종목 혹은 최근 2년 상장협 결산 매출정보 기준 미디어 관련 매출 비중의 합이 10%가 넘는 종목(단, 최근 2년 상장협 결산 매출정보 기준 광고업 관련 매출 비중의 합이 10% 넘는 종목은 제외)에서 유동시가총액 상위 20종목을 선정하고, 유동시가총액에 따라 투자비중을 조정하는 유동시가총액 가중방식으로 구성합니다.', 'listedDate': '20210730', 'issuerName': 'NH-Amundi자산운용', 'etfBaseIndex': 'FnGuide K-POP&미디어 지수 (시장가격)', 'marketValue': '367억"
+  "etf_universe": "{'n': 1195, 'first': [{'itemcode': '069500', 'etfTabCode': 1, 'itemname': 'KODEX 200', 'nowVal': 79655, 'risefall': '2', 'changeVal': 770, 'changeRate': 0.98, 'nav': 79690.0, 'threeMonthEarnRate': -27.8572, 'quant': 16633757, 'amonut': 1331482, 'marketSum': 202642}]}",
+  "holdings_json:etfAnalysis": "{'itemCode': '0207G0', 'itemName': 'SOL 우주항공밸류체인', 'etfSummary': '이 투자신탁은 법 시행령 제 92조 2항제 4호에서 규정하는 주된 투자대상자산으로 하며 Akros Technologies에서 산출 및 발표하는 Akros 우주항공밸류체인(PR)(PR: Price Return)를 기초지수로 하여 1좌당 순자산가치의 변동률이 기초지수로 하여 1좌당 순자산가치의 변동률이 기초지수의 변동률과 유사하도록 운용함을 목적으로 하는 상품입니다.   기초지수는 유가증권, 코스닥 시장에 상장된 종목 중 ‘NEXUS’를 활용해 우주 산업 내 밸류체인(소재,부품,장비 등)과 관련성이 높은 10종목을 선정하여 구성한 지수입니다.  해당 ETF투자의 경우 1주당 10,000원(최초 설정시점 기준)으로 투자를 할 수 있습니다. 설정단위는 50,000좌이며, 현물설정 방식으로 이루어집니다. 한국거래소를 통하여 매매하는 경우에는 1주 단위로 거래할 수 있습니다.', 'listedDate': '20260616', 'issuerName': '신한자산운용', 'etfBaseIndex': 'Akros 우주항공밸류체인 지수(PR)', 'market",
+  "holdings_err:component": "https://m.stock.naver.com/api/etf/418670/component → HTTP 404",
+  "holdings_json:integration": "{'stockEndType': 'etf', 'itemCode': '418670', 'reutersCode': '418670', 'stockName': 'TIGER 글로벌AI사이버보안', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '21,510'}, {'code': 'openPrice', 'key': '시가', 'value': '21,905', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'highPrice', 'key': '고가', 'value': '21,905', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '21,455', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', "
  }
 }
