@@ -1,14 +1,14 @@
 {
- "run_at": "2026-12-14T12:00:46.279612Z",
+ "run_at": "2026-12-15T04:03:07.017359Z",
  "files": {
   "rot_rrg": 50,
   "rot_corr": 120,
   "rot_breadth": 300,
-  "rot_events": 50,
+  "rot_events": 55,
   "rot_stocks": 19,
   "rot_flows": 15,
   "rot_valuation": 19,
-  "etf_ohlcv": 2290,
+  "etf_ohlcv": 2284,
   "etf_ranks": 20,
   "etf_holdings": 196
  },
@@ -16,32 +16,32 @@
  "etf_codes": {
   "SOL 우주항공밸류체인": "0207G0",
   "TIGER 코리아휴머노이드로봇산업": "0148J0",
-  "UNICORN K바이오액티브": "0184V0",
-  "HANARO K휴머노이드테마TOP10": "0155N0",
   "ACE K휴머노이드로봇산업TOP2+": "0177X0",
+  "HANARO K휴머노이드테마TOP10": "0155N0",
   "PLUS 우주항공": "421320",
-  "마이티 신약포커스바이오액티브": "0229F0",
   "RISE AI&로봇": "469070",
   "ACE K바이오코스닥액티브": "0221Z0",
-  "MIDAS 바이오헬스케어액티브": "0214M0",
-  "TIGER 기술이전바이오액티브": "0168K0",
-  "SOL 화장품TOP3플러스": "0008T0",
-  "TIGER 글로벌AI사이버보안": "418670",
+  "마이티 신약포커스바이오액티브": "0229F0",
   "KoAct 광통신&위성네트워크액티브": "0219B0",
   "KODEX 로봇액티브": "445290",
-  "HANARO Fn K-POP&미디어": "395290",
-  "KoAct 바이오헬스케어액티브": "462900",
+  "SOL 화장품TOP3플러스": "0008T0",
+  "TIGER 코리아AI전력기기TOP3플러스": "0117V0",
   "KODEX AI전력핵심설비": "487240",
-  "ACE KPOP포커스": "475050",
-  "HANARO 전력설비투자": "491820"
+  "ACE 코리아AI전력TOP10": "0209Z0",
+  "HANARO 전력설비투자": "491820",
+  "TIGER 글로벌AI사이버보안": "418670",
+  "ACE K방산TOP5+": "0216Z0",
+  "MIDAS 바이오헬스케어액티브": "0214M0",
+  "TIGER 미디어컨텐츠": "228810",
+  "TIGER 기술이전바이오액티브": "0168K0"
  },
  "debug": {
-  "index": "[{'localDate': '20250801', 'closePrice': 3119.41, 'openPrice': 3210.32, 'highPrice': 3210.32, 'lowPrice': 3117.92, 'accumulatedTradingVolume': 507776, 'foreignRetentionRate': 0.0}, {'localDate': '20250804', 'closePrice': 3147.75, 'openPrice': 3114.27, 'highPrice': 3157.45, 'lowPrice': 3105.63, 'accumulatedTradingVolume': 293454, 'foreignRetentionRate': 0.0}, {'localDate': '20250805', 'closePrice': 3198.0, 'openPrice': 3187.15, 'highPrice': 3212.31, 'lowPrice': 3174.23, 'accumulatedTradingVolume': 273440, 'foreignRetentionRate': 0.0}, {'localDate': '20250806', 'closePrice': 3198.14, 'openPrice'",
-  "trend": "[{'itemCode': '352820', 'bizdate': '20261214', 'foreignerPureBuyQuant': '-4,094', 'foreignerHoldRatio': '18.39%', 'organPureBuyQuant': '+132,739', 'individualPureBuyQuant': '-129,591', 'closePrice': '190,400', 'compareToPreviousClosePrice': '14,400', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}, 'accumulatedTradingVolume': '310,337'}, {'itemCode': '352820', 'bizdate': '20261211', 'foreignerPureBuyQuant': '-51,139', 'foreignerHoldRatio': '18.40%', 'organPureBuyQuant': '+68,875', 'individualPureBuyQuant': '-17,861', 'closePrice': '176,600', 'compareToPreviousClosePrice",
-  "integration": "{'stockEndType': 'stock', 'itemCode': '352820', 'reutersCode': '352820', 'stockName': '하이브', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '176,000'}, {'code': 'openPrice', 'key': '시가', 'value': '177,700', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'highPrice', 'key': '고가', 'value': '192,300', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '176,600', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'accumulatedTradingVolume', 'key': '",
-  "etf_universe": "{'n': 1195, 'first': [{'itemcode': '069500', 'etfTabCode': 1, 'itemname': 'KODEX 200', 'nowVal': 79655, 'risefall': '2', 'changeVal': 770, 'changeRate': 0.98, 'nav': 79690.0, 'threeMonthEarnRate': -27.8572, 'quant': 16633757, 'amonut': 1331482, 'marketSum': 202642}]}",
+  "index": "[{'localDate': '20250804', 'closePrice': 3147.75, 'openPrice': 3114.27, 'highPrice': 3157.45, 'lowPrice': 3105.63, 'accumulatedTradingVolume': 293454, 'foreignRetentionRate': 0.0}, {'localDate': '20250805', 'closePrice': 3198.0, 'openPrice': 3187.15, 'highPrice': 3212.31, 'lowPrice': 3174.23, 'accumulatedTradingVolume': 273440, 'foreignRetentionRate': 0.0}, {'localDate': '20250806', 'closePrice': 3198.14, 'openPrice': 3182.06, 'highPrice': 3200.15, 'lowPrice': 3176.61, 'accumulatedTradingVolume': 327358, 'foreignRetentionRate': 0.0}, {'localDate': '20250807', 'closePrice': 3227.68, 'openPrice'",
+  "trend": "[{'itemCode': '352820', 'bizdate': '20261214', 'foreignerPureBuyQuant': '-4,094', 'foreignerHoldRatio': '18.48%', 'organPureBuyQuant': '+132,739', 'individualPureBuyQuant': '-129,591', 'closePrice': '190,400', 'compareToPreviousClosePrice': '14,400', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}, 'accumulatedTradingVolume': '310,337'}, {'itemCode': '352820', 'bizdate': '20261211', 'foreignerPureBuyQuant': '-51,139', 'foreignerHoldRatio': '18.40%', 'organPureBuyQuant': '+68,875', 'individualPureBuyQuant': '-17,861', 'closePrice': '176,600', 'compareToPreviousClosePrice",
+  "integration": "{'stockEndType': 'stock', 'itemCode': '352820', 'reutersCode': '352820', 'stockName': '하이브', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '191,100'}, {'code': 'openPrice', 'key': '시가', 'value': '191,100', 'compareToPreviousPrice': {'code': '3', 'text': '보합', 'name': 'UNCHANGED'}}, {'code': 'highPrice', 'key': '고가', 'value': '194,900', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '184,800', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', 'key",
+  "etf_universe": "{'n': 1195, 'first': [{'itemcode': '360750', 'etfTabCode': 4, 'itemname': 'TIGER 미국S&P500', 'nowVal': 23335, 'risefall': '2', 'changeVal': 35, 'changeRate': 0.15, 'nav': 23162.0, 'threeMonthEarnRate': -8.2154, 'quant': 23440759, 'amonut': 543494, 'marketSum': 200798}]}",
   "holdings_json:etfAnalysis": "{'itemCode': '0207G0', 'itemName': 'SOL 우주항공밸류체인', 'etfSummary': '이 투자신탁은 법 시행령 제 92조 2항제 4호에서 규정하는 주된 투자대상자산으로 하며 Akros Technologies에서 산출 및 발표하는 Akros 우주항공밸류체인(PR)(PR: Price Return)를 기초지수로 하여 1좌당 순자산가치의 변동률이 기초지수로 하여 1좌당 순자산가치의 변동률이 기초지수의 변동률과 유사하도록 운용함을 목적으로 하는 상품입니다.   기초지수는 유가증권, 코스닥 시장에 상장된 종목 중 ‘NEXUS’를 활용해 우주 산업 내 밸류체인(소재,부품,장비 등)과 관련성이 높은 10종목을 선정하여 구성한 지수입니다.  해당 ETF투자의 경우 1주당 10,000원(최초 설정시점 기준)으로 투자를 할 수 있습니다. 설정단위는 50,000좌이며, 현물설정 방식으로 이루어집니다. 한국거래소를 통하여 매매하는 경우에는 1주 단위로 거래할 수 있습니다.', 'listedDate': '20260616', 'issuerName': '신한자산운용', 'etfBaseIndex': 'Akros 우주항공밸류체인 지수(PR)', 'market",
   "holdings_err:component": "https://m.stock.naver.com/api/etf/418670/component → HTTP 404",
-  "holdings_json:integration": "{'stockEndType': 'etf', 'itemCode': '418670', 'reutersCode': '418670', 'stockName': 'TIGER 글로벌AI사이버보안', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '21,510'}, {'code': 'openPrice', 'key': '시가', 'value': '21,905', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'highPrice', 'key': '고가', 'value': '21,905', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '21,455', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', "
+  "holdings_json:integration": "{'stockEndType': 'etf', 'itemCode': '418670', 'reutersCode': '418670', 'stockName': 'TIGER 글로벌AI사이버보안', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '21,675'}, {'code': 'openPrice', 'key': '시가', 'value': '21,525', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'highPrice', 'key': '고가', 'value': '21,615', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '21,235', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume'"
  }
 }
