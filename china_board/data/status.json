@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-21T17:13:27.379031Z",
+ "run_at": "2026-12-22T12:22:56.188912Z",
  "files": {
   "rot_rrg": 50,
   "rot_corr": 120,
@@ -8,40 +8,40 @@
   "rot_stocks": 19,
   "rot_flows": 15,
   "rot_valuation": 19,
-  "etf_ohlcv": 2400,
+  "etf_ohlcv": 2240,
   "etf_ranks": 20,
-  "etf_holdings": 185
+  "etf_holdings": 180
  },
  "errors": {},
  "etf_codes": {
-  "SOL 미국양자컴퓨팅TOP10": "0023A0",
   "SOL 우주항공밸류체인": "0207G0",
-  "PLUS K방산레버리지": "0104G0",
   "KODEX 방산TOP10레버리지": "0100K0",
-  "SOL 조선TOP3플러스레버리지": "0080Y0",
-  "HANARO K휴머노이드테마TOP10": "0155N0",
+  "PLUS K방산레버리지": "0104G0",
   "PLUS 우주항공": "421320",
-  "KODEX 2차전지산업레버리지": "462330",
-  "TIGER 코리아AI전력기기TOP3플러스": "0117V0",
-  "KODEX AI전력핵심설비": "487240",
+  "SOL 미국양자컴퓨팅TOP10": "0023A0",
+  "SOL 조선TOP3플러스레버리지": "0080Y0",
+  "UNICORN K바이오액티브": "0184V0",
+  "ACE K바이오코스닥액티브": "0221Z0",
+  "TIGER 글로벌AI사이버보안": "418670",
+  "1Q K소버린AI": "0103T0",
+  "KODEX 미국AI에이전트액티브": "0241D0",
+  "마이티 신약포커스바이오액티브": "0229F0",
+  "ACE K방산TOP5+": "0216Z0",
+  "TIGER 미국AI소프트웨어TOP4Plus": "0102A0",
   "HANARO 전력설비투자": "491820",
-  "RISE 코스닥150선물레버리지": "278240",
-  "ACE 코리아AI전력TOP10": "0209Z0",
-  "KIWOOM 코스닥150선물레버리지": "291630",
-  "RISE AI&로봇": "469070",
-  "TIGER 코스닥150 레버리지": "233160",
-  "KODEX 코스닥150레버리지": "233740",
-  "RISE 현대차고정피지컬AI": "0190C0",
-  "SOL 자동차소부장Fn": "464600",
-  "TIGER 2차전지TOP10레버리지": "412570"
+  "KODEX AI전력핵심설비": "487240",
+  "KIWOOM 미국양자컴퓨팅": "498270",
+  "KoAct 광통신&위성네트워크액티브": "0219B0",
+  "TIGER 코리아AI전력기기TOP3플러스": "0117V0",
+  "MIDAS 바이오헬스케어액티브": "0214M0"
  },
  "debug": {
-  "index": "[{'localDate': '20250808', 'closePrice': 3210.01, 'openPrice': 3220.58, 'highPrice': 3227.28, 'lowPrice': 3198.31, 'accumulatedTradingVolume': 341443, 'foreignRetentionRate': 0.0}, {'localDate': '20250811', 'closePrice': 3206.77, 'openPrice': 3220.72, 'highPrice': 3223.23, 'lowPrice': 3199.9, 'accumulatedTradingVolume': 304968, 'foreignRetentionRate': 0.0}, {'localDate': '20250812', 'closePrice': 3189.91, 'openPrice': 3209.75, 'highPrice': 3242.17, 'lowPrice': 3189.58, 'accumulatedTradingVolume': 373217, 'foreignRetentionRate': 0.0}, {'localDate': '20250813', 'closePrice': 3224.37, 'openPrice'",
-  "trend": "[{'itemCode': '352820', 'bizdate': '20261221', 'foreignerPureBuyQuant': '-22,215', 'foreignerHoldRatio': '17.76%', 'organPureBuyQuant': '-4,989', 'individualPureBuyQuant': '+26,594', 'closePrice': '170,900', 'compareToPreviousClosePrice': '1,100', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}, 'accumulatedTradingVolume': '108,952'}, {'itemCode': '352820', 'bizdate': '20261218', 'foreignerPureBuyQuant': '-6,438', 'foreignerHoldRatio': '17.82%', 'organPureBuyQuant': '-23,666', 'individualPureBuyQuant': '+29,930', 'closePrice': '170,600', 'compareToPreviousClosePrice': '",
-  "integration": "{'stockEndType': 'stock', 'itemCode': '352820', 'reutersCode': '352820', 'stockName': '하이브', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '169,800'}, {'code': 'openPrice', 'key': '시가', 'value': '175,900', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'highPrice', 'key': '고가', 'value': '175,900', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '169,100', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', 'key': ",
-  "etf_universe": "{'n': 1199, 'first': [{'itemcode': '069500', 'etfTabCode': 1, 'itemname': 'KODEX 200', 'nowVal': 82410, 'risefall': '2', 'changeVal': 2335, 'changeRate': 2.92, 'nav': 82560.0, 'threeMonthEarnRate': -26.6248, 'quant': 17734405, 'amonut': 1447809, 'marketSum': 214884}]}",
-  "holdings_json:etfAnalysis": "{'itemCode': '0023A0', 'itemName': 'SOL 미국양자컴퓨팅TOP10', 'etfSummary': '이 투자신탁은 법 시행령 제 92조 2항제 4호에서 규정하는 주된 투자대상자산으로 하며 KEDI에서 산출 및 발표하는 KEDI 미국양자컴퓨팅TOP10지수(PR: Price Return)(원화환산)를 기초지수로 하여 기초지수의 수익률을 1배로 추적하는 것을 목표로 하는 상품입니다.', 'listedDate': '20250311', 'issuerName': '신한자산운용', 'etfBaseIndex': 'KEDI 미국양자컴퓨팅 TOP10(PR)', 'marketValue': '4,131억', 'totalNav': '3,702억', 'nav': 19081.24, 'etfChaseEarningRateSymbol': '+', 'etfChaseEarningRate': 1.0, 'deviationSign': '-', 'deviationRate': 2.6, 'totalFee': 0.45, 'chaseErrorRate': 0.5, 'taxationTypeCode': '2', 'themeReturns': {'themeId': 162, 'themeLarg",
+  "index": "[{'localDate': '20250811', 'closePrice': 3206.77, 'openPrice': 3220.72, 'highPrice': 3223.23, 'lowPrice': 3199.9, 'accumulatedTradingVolume': 304968, 'foreignRetentionRate': 0.0}, {'localDate': '20250812', 'closePrice': 3189.91, 'openPrice': 3209.75, 'highPrice': 3242.17, 'lowPrice': 3189.58, 'accumulatedTradingVolume': 373217, 'foreignRetentionRate': 0.0}, {'localDate': '20250813', 'closePrice': 3224.37, 'openPrice': 3225.4, 'highPrice': 3226.37, 'lowPrice': 3192.17, 'accumulatedTradingVolume': 320070, 'foreignRetentionRate': 0.0}, {'localDate': '20250814', 'closePrice': 3225.66, 'openPrice':",
+  "trend": "[{'itemCode': '352820', 'bizdate': '20261222', 'foreignerPureBuyQuant': '+21,307', 'foreignerHoldRatio': '17.81%', 'organPureBuyQuant': '+33,432', 'individualPureBuyQuant': '-55,477', 'closePrice': '176,000', 'compareToPreviousClosePrice': '5,900', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}, 'accumulatedTradingVolume': '203,653'}, {'itemCode': '352820', 'bizdate': '20261221', 'foreignerPureBuyQuant': '-22,215', 'foreignerHoldRatio': '17.76%', 'organPureBuyQuant': '-4,989', 'individualPureBuyQuant': '+26,594', 'closePrice': '170,900', 'compareToPreviousClosePrice': ",
+  "integration": "{'stockEndType': 'stock', 'itemCode': '352820', 'reutersCode': '352820', 'stockName': '하이브', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '170,100'}, {'code': 'openPrice', 'key': '시가', 'value': '170,100', 'compareToPreviousPrice': {'code': '3', 'text': '보합', 'name': 'UNCHANGED'}}, {'code': 'highPrice', 'key': '고가', 'value': '178,600', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '170,000', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', 'key",
+  "etf_universe": "{'n': 1198, 'first': [{'itemcode': '360750', 'etfTabCode': 4, 'itemname': 'TIGER 미국S&P500', 'nowVal': 24400, 'risefall': '2', 'changeVal': 170, 'changeRate': 0.7, 'nav': 24457.0, 'threeMonthEarnRate': -7.7951, 'quant': 36404398, 'amonut': 887707, 'marketSum': 211170}]}",
+  "holdings_json:etfAnalysis": "{'itemCode': '0207G0', 'itemName': 'SOL 우주항공밸류체인', 'etfSummary': '이 투자신탁은 법 시행령 제 92조 2항제 4호에서 규정하는 주된 투자대상자산으로 하며 Akros Technologies에서 산출 및 발표하는 Akros 우주항공밸류체인(PR)(PR: Price Return)를 기초지수로 하여 1좌당 순자산가치의 변동률이 기초지수로 하여 1좌당 순자산가치의 변동률이 기초지수의 변동률과 유사하도록 운용함을 목적으로 하는 상품입니다.   기초지수는 유가증권, 코스닥 시장에 상장된 종목 중 ‘NEXUS’를 활용해 우주 산업 내 밸류체인(소재,부품,장비 등)과 관련성이 높은 10종목을 선정하여 구성한 지수입니다.  해당 ETF투자의 경우 1주당 10,000원(최초 설정시점 기준)으로 투자를 할 수 있습니다. 설정단위는 50,000좌이며, 현물설정 방식으로 이루어집니다. 한국거래소를 통하여 매매하는 경우에는 1주 단위로 거래할 수 있습니다.', 'listedDate': '20260616', 'issuerName': '신한자산운용', 'etfBaseIndex': 'Akros 우주항공밸류체인 지수(PR)', 'market",
   "holdings_err:component": "https://m.stock.naver.com/api/etf/0023A0/component → HTTP 404",
-  "holdings_json:integration": "{'stockEndType': 'etf', 'itemCode': '0023A0', 'reutersCode': '0023A0', 'stockName': 'SOL 미국양자컴퓨팅TOP10', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '18,585'}, {'code': 'openPrice', 'key': '시가', 'value': '20,750', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'highPrice', 'key': '고가', 'value': '21,295', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '20,535', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'accumulatedTradingVolume', '"
+  "holdings_json:integration": "{'stockEndType': 'etf', 'itemCode': '0023A0', 'reutersCode': '0023A0', 'stockName': 'SOL 미국양자컴퓨팅TOP10', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '21,295'}, {'code': 'openPrice', 'key': '시가', 'value': '20,680', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'highPrice', 'key': '고가', 'value': '20,680', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '20,160', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume'"
  }
 }
