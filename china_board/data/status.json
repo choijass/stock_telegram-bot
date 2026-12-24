@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-24T12:22:35.238153Z",
+ "run_at": "2026-12-24T15:07:10.668484Z",
  "files": {
   "rot_rrg": 50,
   "rot_corr": 120,
@@ -8,6 +8,7 @@
   "rot_stocks": 19,
   "rot_flows": 15,
   "rot_valuation": 19,
+  "rot_short": 19,
   "etf_ohlcv": 2226,
   "etf_ranks": 20,
   "etf_holdings": 180
