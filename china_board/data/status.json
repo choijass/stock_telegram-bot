@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-31T15:44:59.621635Z",
+ "run_at": "2027-01-01T12:22:30.134124Z",
  "files": {
   "rot_rrg": 50,
   "rot_corr": 120,
@@ -37,7 +37,7 @@
   "KODEX 방산TOP10레버리지": "0100K0"
  },
  "debug": {
-  "index": "[{'localDate': '20250818', 'closePrice': 3177.28, 'openPrice': 3202.63, 'highPrice': 3206.77, 'lowPrice': 3177.28, 'accumulatedTradingVolume': 326133, 'foreignRetentionRate': 0.0}, {'localDate': '20250819', 'closePrice': 3151.56, 'openPrice': 3185.04, 'highPrice': 3185.48, 'lowPrice': 3142.48, 'accumulatedTradingVolume': 285291, 'foreignRetentionRate': 0.0}, {'localDate': '20250820', 'closePrice': 3130.09, 'openPrice': 3121.52, 'highPrice': 3132.83, 'lowPrice': 3079.27, 'accumulatedTradingVolume': 335285, 'foreignRetentionRate': 0.0}, {'localDate': '20250821', 'closePrice': 3141.74, 'openPrice",
+  "index": "[{'localDate': '20250819', 'closePrice': 3151.56, 'openPrice': 3185.04, 'highPrice': 3185.48, 'lowPrice': 3142.48, 'accumulatedTradingVolume': 285291, 'foreignRetentionRate': 0.0}, {'localDate': '20250820', 'closePrice': 3130.09, 'openPrice': 3121.52, 'highPrice': 3132.83, 'lowPrice': 3079.27, 'accumulatedTradingVolume': 335285, 'foreignRetentionRate': 0.0}, {'localDate': '20250821', 'closePrice': 3141.74, 'openPrice': 3140.71, 'highPrice': 3166.54, 'lowPrice': 3134.86, 'accumulatedTradingVolume': 276915, 'foreignRetentionRate': 0.0}, {'localDate': '20250822', 'closePrice': 3168.73, 'openPrice",
   "trend": "[{'itemCode': '352820', 'bizdate': '20261230', 'foreignerPureBuyQuant': '+48,763', 'foreignerHoldRatio': '18.21%', 'organPureBuyQuant': '+60,734', 'individualPureBuyQuant': '-108,768', 'closePrice': '190,200', 'compareToPreviousClosePrice': '14,100', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}, 'accumulatedTradingVolume': '318,189'}, {'itemCode': '352820', 'bizdate': '20261229', 'foreignerPureBuyQuant': '+7,395', 'foreignerHoldRatio': '18.10%', 'organPureBuyQuant': '-275', 'individualPureBuyQuant': '-5,734', 'closePrice': '176,200', 'compareToPreviousClosePrice': '2",
   "integration": "{'stockEndType': 'stock', 'itemCode': '352820', 'reutersCode': '352820', 'stockName': '하이브', 'totalInfos': [{'code': 'lastClosePrice', 'key': '전일', 'value': '176,100'}, {'code': 'openPrice', 'key': '시가', 'value': '176,000', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'highPrice', 'key': '고가', 'value': '192,500', 'compareToPreviousPrice': {'code': '2', 'text': '상승', 'name': 'RISING'}}, {'code': 'lowPrice', 'key': '저가', 'value': '174,600', 'compareToPreviousPrice': {'code': '5', 'text': '하락', 'name': 'FALLING'}}, {'code': 'accumulatedTradingVolume', 'key':",
   "etf_universe": "{'n': 1206, 'first': [{'itemcode': '360750', 'etfTabCode': 4, 'itemname': 'TIGER 미국S&P500', 'nowVal': 24510, 'risefall': '5', 'changeVal': -15, 'changeRate': -0.06, 'nav': 24430.0, 'threeMonthEarnRate': -4.8696, 'quant': 15895329, 'amonut': 389912, 'marketSum': 212906}]}",
